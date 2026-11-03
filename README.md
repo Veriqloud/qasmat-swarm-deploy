@@ -33,6 +33,15 @@ Authentication:
 - Or a keycloak instance is deployed along with the application. In this case you must provide a additionnal subdomain.
 See the inventory.
 
+## Hardware requirements
+
+| Server Role | Minimum CPU | Minimum RAM |
+| :--- | :--- | :--- |
+| **Proxy** | 2 CPUs | 8 GiB |
+| **Web Server** | 2 CPUs | 4 GiB |
+| **Storage Server** | 2 CPUs | 4 GiB |
+| **Auth server** | 2 CPUs | 4 GiB |
+
 
 ## Setup
 
