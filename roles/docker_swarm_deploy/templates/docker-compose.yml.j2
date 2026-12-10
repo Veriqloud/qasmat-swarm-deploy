@@ -93,12 +93,14 @@ services:
       - OIDC_ISSUER={{ oidc_issuer  }}
       - OIDC_CLIENT_ID={{ api_oidc_client_id  }}
     restart: 'unless-stopped'
+{% if (keycloak_dns is defined and keycloak_dns) %}
     extra_hosts:
       - "{{ keycloak_dns }}:{{ hostvars['keycloak']['ansible_host'] }}"
+{% endif %}
     volumes:
       - '/Qasmat/config:/Qasmat/config'
       - '/Qasmat/database:/Qasmat/database'
-{% if license_path and tier is defined %}
+{% if (license_path is defined and license_path) and (tier is defined and tier) %}
       - '/Qasmat/license:/Qasmat/license'
 {% endif %}
     networks:
