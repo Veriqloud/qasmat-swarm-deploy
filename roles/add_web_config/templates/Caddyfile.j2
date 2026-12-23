@@ -21,8 +21,8 @@
         Cache-Control "no-cache, no-store, must-revalidate"
     }
     root * /srv
-    try_files {path} /
-    file_server browse
+    try_files {path} /index.html
+    file_server
 }
 
 {% if (keycloak_dns is defined and keycloak_dns) %}
